@@ -5,15 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Käibemaksukalkulaator</title>
     <script>
-        alert("tere, inimene!");
+      function arvutus(){
+        let hind = document.getElementById("hind").value;
+        let maksp = document.getElementById("maks").value / 100;
+           let kmasuurus = hind * maksp;
+           let tootetaishind = parseInt(hind) + parseInt(kmasuurus);
+           document.getElementById("kmasuurus").innerHTML = kmasuurus;
+           document.getElementById("tootetaishind").innerHTML = tootetaishind
+
+      }
     </script>
 </head>
 <body>
 
-    <label for="hind">Hind</label>
-    <input type="number" id="hind">
+    <label for="hind">Hind:</label>
 
-    <label for="maks">Käibemaksuprotsent</label>
+    <input type="number" id="hind">
+<br>
+<br>
+    <label for="maks">Käibemaksuprotsent:</label>
     <select id="maks">
         <option value="20">20</option>
         <option value="22">22</option>
@@ -21,8 +31,33 @@
         <option value="26">26</option>
         <option value="28">28</option>
     </select>
+<br>
+<br>
+    <input type="button" value="Arvuta" onclick="arvutus()">
 
-    <input type="button" value="Arvuta">
+    <p>Juurde lisatav käibemaks:</p>
+   <strong><p id= "kmasuurus"></p></strong>
+     <p>Toote täishind koos km: </p>
+   <strong><p id= "tootetaishind"></p></strong>
+
+<style>
+p{
+    color: rgb(18, 219, 95);
+    font-family: monospace;
+
+}
+
+label{
+    font-family: monospace;
+
+}
+
+input{
+    background-color: rgb(13, 255, 0);
+}
+
+</style>
+
 
 </body>
 </html>
